@@ -76,7 +76,7 @@ try{
 const Wd=2.2,Hd=3.1,N=4,gap=.014,TH=.008;
 const canvas = gl as HTMLCanvasElement;
 var R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x1a1b21,1);
-var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.z=9;
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(innerWidth<820?44:40,1,.1,100);C.position.set(0,0,9);C.lookAt(0,0,0);
 S.add(new THREE.AmbientLight(0xe8e2ff,.9));
 var dl=new THREE.DirectionalLight(0xffffff,1.2);dl.position.set(-3,5,6);S.add(dl);
 var pl2=new THREE.PointLight(0x7a4dff,2.2,18);pl2.position.set(3,-1,4);S.add(pl2);
@@ -158,7 +158,16 @@ var pc=120,pa=new Float32Array(pc*3);for(var q=0;q<pc;q++){pa[q*3]=(Math.random(
 var pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pa,3));
 var dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xd0c6ff,size:.035,transparent:true,opacity:.7}));S.add(dust);
 
-function rs(){var w=innerWidth,hh=innerHeight;R.setSize(w,hh,false);C.aspect=w/hh;C.updateProjectionMatrix()}rs();addEventListener("resize",rs);
+function rs(){
+  var w=innerWidth,hh=innerHeight;
+  R.setSize(w,hh,false);
+  C.aspect=w/hh;
+  C.fov=w<820?44:40;
+  C.position.z=w<520?10.5:w<820?9.8:9;
+  C.lookAt(0,0,0);
+  C.updateProjectionMatrix();
+ }
+ rs();addEventListener("resize",rs);
 function ez(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
 function cl(x){return Math.max(0,Math.min(1,x))}
 var cm=0,ch=0,gz=0;
@@ -174,7 +183,11 @@ var cm=0,ch=0,gz=0;
  gz+=(big-gz)*.06;var s=sz*(1+gz*.45)*(opened?1:1+Math.sin(now*.002)*.015);root.scale.setScalar(s);
  root.rotation.y=-.5*(1-co)*(1-lay)+cm*(.5-.35*lay);
  root.rotation.x=-.12-1.0*lay+ch*(.25-.12*lay);pgl.intensity=5*lk;
- root.position.y=-.15+.2*lay+Math.sin(now*.001)*.06;
+ /* Keep the closed book visually centred in the viewport.
+     The cover geometry is hinged on its left edge, so its closed pose
+     needs a horizontal composition correction on wide screens. */
+  root.position.x=innerWidth>=820?-3.2:0;
+  root.position.y=-.15+.2*lay+Math.sin(now*.001)*.06;
  dust.rotation.y+=.0006;dust.position.y=Math.sin(now*.0004)*.15;
  R.render(S,C)})();
 }catch(e: unknown){$("#gl").style.display="none";$("#fallback").style.display="block"}
