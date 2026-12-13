@@ -616,39 +616,33 @@ body{font-size:17px;line-height:1.75}
 
 /* =====================================================================
    FINAL DESKTOP OVERRIDE: wide 2-column project cards
+   HTML structure: #work > .rows#rows > .projects-list > a.row (x N)
+   .rows must be a plain block; .projects-list is the real grid.
    Keep this at the very END of the file.
    ===================================================================== */
 @media (min-width: 821px) {
 
-  /* Make the section a plain block so nothing shrink-wraps the grid
-     (a flex/grid parent with align/justify center is the usual cause). */
   #work {
-    display: block !important;
-    width: 100% !important;
-    padding-left: clamp(150px, 13vw, 210px) !important;   /* clears the fixed left nav */
+    padding-left: clamp(150px, 13vw, 210px) !important;  /* clears fixed left nav */
     padding-right: clamp(32px, 4vw, 72px) !important;
   }
 
-  /* Heading row spans the full width too */
-  #work > .hd {
+  /* Outer wrapper: NOT a grid, just full width */
+  #work .rows {
+    display: block !important;
     width: 100% !important;
-    max-width: none !important;
+    max-width: 1500px !important;
+    margin: 0 !important;
   }
 
-  /* The card grid: 2 equal columns that fill all available width */
-  #work .rows,
-  #work :has(> .row),
-  .projects-list {
+  /* Inner wrapper: the actual 2-column grid */
+  #work .projects-list {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 28px !important;
     width: 100% !important;
-    min-width: 0 !important;
-    max-width: 1500px !important;
+    max-width: none !important;
     margin: 0 !important;
-    justify-self: stretch !important;
-    align-self: stretch !important;
-    flex: 1 1 100% !important;
   }
 
   #work .row {
@@ -657,20 +651,15 @@ body{font-size:17px;line-height:1.75}
     min-height: 480px !important;
   }
 
-  /* Taller, bigger cover art */
   #work .row::before {
     min-height: 210px !important;
     padding: 24px 72px !important;
     font-size: clamp(32px, 3.2vw, 50px) !important;
   }
 
-  #work .row > div {
-    padding: 28px 30px 20px !important;
-  }
+  #work .row > div { padding: 28px 30px 20px !important; }
 
-  #work .row b {
-    font-size: clamp(32px, 3.4vw, 52px) !important;
-  }
+  #work .row b { font-size: clamp(32px, 3.4vw, 52px) !important; }
 
   #work .row > div p {
     font-size: 15.5px !important;
@@ -682,17 +671,22 @@ body{font-size:17px;line-height:1.75}
     font-size: 12px !important;
   }
 
-  /* 5th (odd) card spans the full row so there's no empty hole */
-  #work .rows > .row:last-child:nth-child(odd) {
+  /* Odd last card spans the full row (you have 7 cards) */
+  #work .projects-list > .row:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 }
 
-/* Very large monitors: keep cards from getting absurdly wide */
 @media (min-width: 1800px) {
-  #work .rows,
-  #work :has(> .row),
-  .projects-list {
-    max-width: 1700px !important;
+  #work .rows { max-width: 1700px !important; }
+}
+
+/* Mobile: single column */
+@media (max-width: 820px) {
+  #work .rows { display: block; width: 100%; }
+  #work .projects-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
   }
 }
