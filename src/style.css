@@ -326,6 +326,7 @@ body{font-size:17px;line-height:1.75}
  #work .row>div{padding:22px}
 }
 
+/* ===== Mobile ===== */
 @media (max-width: 820px) {
 
   html,
@@ -613,85 +614,85 @@ body{font-size:17px;line-height:1.75}
   }
 }
 
-/* Force 2 cards side by side on desktop & clear fixed nav */
+/* =====================================================================
+   FINAL DESKTOP OVERRIDE: wide 2-column project cards
+   Keep this at the very END of the file.
+   ===================================================================== */
 @media (min-width: 821px) {
+
+  /* Make the section a plain block so nothing shrink-wraps the grid
+     (a flex/grid parent with align/justify center is the usual cause). */
   #work {
-    padding-left: clamp(130px, 12vw, 180px);
-    padding-right: 48px;
-  }
-
-  #work :has(> .row),
-  #work .rows,
-  .rows.projects-list,
-  .projects-list {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 20px !important;
-    max-width: min(1160px, calc(100vw - 260px)) !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  #work .row {
-    width: auto !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-  }
-
-  #work .row::before {
-    min-height: 145px !important;
-    padding: 20px 64px !important;
-    font-size: clamp(24px, 2.5vw, 36px) !important;
-  }
-}
-/* Fix: let the 2-column grid fill the section instead of shrinking */
-@media (min-width: 821px) {
-  #work {
-    padding-left: clamp(130px, 12vw, 180px);
-    padding-right: clamp(32px, 4vw, 64px);
-  }
-
-  #work .rows,
-  #work :has(> .row),
-  .projects-list {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 26px !important;
+    display: block !important;
     width: 100% !important;
-    max-width: 1400px !important;
-    margin: 0 !important;          /* align with the "Work" heading */
+    padding-left: clamp(150px, 13vw, 210px) !important;   /* clears the fixed left nav */
+    padding-right: clamp(32px, 4vw, 72px) !important;
+  }
+
+  /* Heading row spans the full width too */
+  #work > .hd {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* The card grid: 2 equal columns that fill all available width */
+  #work .rows,
+  #work :has(> .row),
+  .projects-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 1500px !important;
+    margin: 0 !important;
     justify-self: stretch !important;
     align-self: stretch !important;
+    flex: 1 1 100% !important;
   }
 
   #work .row {
     width: 100% !important;
-    min-height: 460px !important;
+    min-width: 0 !important;
+    min-height: 480px !important;
   }
 
+  /* Taller, bigger cover art */
   #work .row::before {
-    min-height: 200px !important;   /* taller cover art */
-    font-size: clamp(30px, 3.2vw, 48px) !important;
+    min-height: 210px !important;
+    padding: 24px 72px !important;
+    font-size: clamp(32px, 3.2vw, 50px) !important;
+  }
+
+  #work .row > div {
+    padding: 28px 30px 20px !important;
   }
 
   #work .row b {
-    font-size: clamp(32px, 3.4vw, 50px) !important;
+    font-size: clamp(32px, 3.4vw, 52px) !important;
   }
 
   #work .row > div p {
-    font-size: 15px !important;
+    font-size: 15.5px !important;
+    line-height: 1.8 !important;
   }
 
   #work .row > em:last-child {
+    margin: 0 30px !important;
     font-size: 12px !important;
+  }
+
+  /* 5th (odd) card spans the full row so there's no empty hole */
+  #work .rows > .row:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
-/* Very large screens: keep cards from stretching too wide */
-@media (min-width: 1700px) {
+/* Very large monitors: keep cards from getting absurdly wide */
+@media (min-width: 1800px) {
   #work .rows,
   #work :has(> .row),
   .projects-list {
-    max-width: 1500px !important;
+    max-width: 1700px !important;
   }
 }
