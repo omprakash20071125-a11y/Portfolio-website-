@@ -611,3 +611,28 @@ body{font-size:17px;line-height:1.75}
     transform: none;
   }
 }
+
+/* Force 2 cards side by side on desktop */
+@media (min-width: 821px) {
+  #work .rows,
+  .rows.projects-list,
+  .projects-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    max-width: min(1160px, calc(100vw - 340px)) !important;
+    margin: 0 auto !important;
+  }
+
+  #work .row {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  #work .row::before {
+    min-height: 130px !important;
+    padding: 18px !important;
+    font-size: clamp(26px, 3vw, 40px) !important;
+  }
+}
