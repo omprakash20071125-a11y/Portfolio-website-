@@ -618,7 +618,7 @@ body{font-size:17px;line-height:1.75}
    FINAL DESKTOP OVERRIDE: wide 2-column project cards
    HTML structure: #work > .rows#rows > .projects-list > a.row (x N)
    .rows must be a plain block; .projects-list is the real grid.
-   Keep this at the very END of the file.
+   Keep this near the END of the file.
    ===================================================================== */
 @media (min-width: 821px) {
 
@@ -689,4 +689,17 @@ body{font-size:17px;line-height:1.75}
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
+}
+
+/* =====================================================================
+   PROJECT SCREENSHOTS (added)
+   Cards with an inline style="--img:url('/name.webp')" show the image
+   in the header; the others keep their gradient + title.
+   Must stay at the very END so it beats the !important rules above.
+   ===================================================================== */
+#work .row[style*="--img"]::before {
+  content: "" !important;
+  background: var(--img) center / cover no-repeat !important;
+  padding: 0 !important;
+  text-shadow: none !important;
 }
